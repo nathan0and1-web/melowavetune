@@ -15,10 +15,9 @@ window.MELOWAVE_CONFIG = {
   // approbation de Nathan).
   CHECKOUT_URL: "https://gumroad.com/l/TODO-melowave-tune",
 
-  // TODO: URL publique du zip d'essai 14 jours (hébergé sur Netlify,
-  // GitHub Releases, ou Gumroad en produit gratuit). Ne pas mettre de
-  // lien qui expire. Exemple : "https://…/MeloWaveTune-Trial.zip"
-  TRIAL_DOWNLOAD_URL: "TODO_TRIAL_DOWNLOAD_URL",
+  // Zip d'essai 14 jours : release GitHub v1.0.0 (le plugin fonctionne
+  // en essai complet 14 jours, puis demande une clé de licence).
+  TRIAL_DOWNLOAD_URL: "https://github.com/nathan0and1-web/melowave-tune/releases/download/v1.0.0/MeloWaveTune-Windows.zip",
 
   PRICE_LAUNCH_EUR: "29 €",
   PRICE_REGULAR_EUR: "39 €",
