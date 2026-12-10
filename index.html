@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeloWave Tune — Correction vocale temps réel VST3 | MeloWave Studio</title>
+<meta name="description" content="MeloWave Tune : plugin VST3 de correction vocale en temps réel, du naturel au hard-tune. Windows, macOS, Linux. Essai gratuit 14 jours. 29 € en lancement.">
+<meta property="og:title" content="MeloWave Tune — Correction vocale temps réel (VST3)">
+<meta property="og:description" content="Du naturel au hard-tune : correction vocale temps réel dans ton DAW. Essai gratuit 14 jours, 29 € en lancement.">
+<meta property="og:image" content="assets/cover.png">
+<meta property="og:type" content="product">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="logo">MeloWave <span>Tune</span></div>
+  <nav class="main">
+    <a href="#demo">Démo</a><a href="#interface">Interface</a><a href="#fonctions">Fonctions</a>
+    <a href="#compatibilite">Compatibilité</a><a href="#prix">Prix</a><a href="#faq">FAQ</a><a href="en.html">EN</a>
+  </nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <span class="badge">Lancement — 29 € au lieu de 39 €</span>
+  <h1>Ta voix, juste.<br>Du naturel au hard-tune.</h1>
+  <p class="lead">MeloWave Tune est un plugin VST3 de correction vocale en temps réel : choisis la tonalité et la gamme, chante, et le plugin ramène chaque note sur la note juste — polissage discret pour une voix pop, ou snap robotique pour le rap. Pensé pour FL Studio, utilisable dans tous les DAW compatibles VST3/AU.</p>
+  <div class="price-line"><strong>29 €</strong> <s>39 €</s> — prix de lancement, licence perpétuelle v1</div>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="#" data-trial>Essai gratuit 14 jours</a>
+    <a class="btn btn-ghost" href="#" data-checkout>Acheter — 29 €</a>
+  </div>
+  <p class="micro">Essai complet 14 jours, sans carte bancaire. Achat sécurisé via Gumroad (TVA incluse, gérée par Gumroad). Remboursement 14 jours — voir <a href="remboursement.html">la politique de remboursement</a>.</p>
+</div></div>
+
+<section id="demo"><div class="wrap">
+  <h2>Écoute la différence</h2>
+  <p class="lead">Même phrase chantée, avant et après correction vers la gamme de La mineur. Bascule pendant la lecture pour comparer à la même position.</p>
+  <div class="audio-box">
+    <div class="ab-toggle">
+      <button type="button" data-demo="assets/demo_before.wav" class="active">Avant — voix brute</button>
+      <button type="button" data-demo="assets/demo_after.wav">Après — MeloWave Tune</button>
+    </div>
+    <audio id="demo-player" controls preload="metadata" src="assets/demo_before.wav"></audio>
+    <p class="micro">Démo réalisée avec le moteur de MeloWave Tune : voix synthétique chantant 9 notes volontairement fausses (+30 à +50 cents), corrigées en temps réel sur la gamme de Do majeur. Erreur moyenne mesurée : 40 cents avant, moins de 1 cent après.</p>
+  </div>
+</div></section>
+
+<section id="interface"><div class="wrap">
+  <h2>Aperçu de l'interface</h2>
+  <p class="lead">Maquette interactive des contrôles principaux du plugin (aperçu d'interface, pas une capture d'écran). Bouge les réglages pour voir l'effet sur la courbe de hauteur.</p>
+  <div class="plugin-mock">
+    <div class="plugin-head">
+      <div class="note-display">
+        <div><div class="micro">Note détectée</div><div class="note-big">E4</div></div>
+        <div><div class="micro">Écart</div><div class="cents" id="mock-cents">+38 cents</div></div>
+        <div><div class="micro">Cible</div><div id="mock-target" style="font-weight:700">A · Mineure naturelle</div></div>
+      </div>
+      <span class="badge">Mode Studio</span>
+    </div>
+    <div class="controls-row">
+      <div class="field"><label for="mock-key">Tonalité</label>
+        <select id="mock-key"><option>C</option><option>C#</option><option>D</option><option>D#</option><option>E</option><option>F</option><option>F#</option><option>G</option><option>G#</option><option selected>A</option><option>A#</option><option>B</option></select></div>
+      <div class="field"><label for="mock-scale">Gamme</label>
+        <select id="mock-scale"><option>Majeure</option><option selected>Mineure naturelle</option><option>Mineure harmonique</option><option>Pentatonique majeure</option><option>Pentatonique mineure</option><option>Blues</option><option>Dorien</option><option>Mixolydien</option><option>Chromatique</option></select></div>
+      <div class="field"><label for="mock-voice">Type de voix</label>
+        <select id="mock-voice"><option>Soprano</option><option selected>Alto / Ténor</option><option>Basse</option><option>Instrument</option></select></div>
+    </div>
+    <svg class="pitch-curve" viewBox="0 0 600 110" preserveAspectRatio="none" aria-label="Courbe de hauteur">
+      <polyline id="target-path" fill="none" stroke="#34d399" stroke-width="1.5" stroke-dasharray="5 4" points=""/>
+      <polyline id="pitch-path" fill="none" stroke="#22d3ee" stroke-width="2.5" points=""/>
+    </svg>
+    <p class="micro">Trait cyan : hauteur corrigée · pointillés verts : note cible de la gamme.</p>
+    <div class="knobs">
+      <div class="knob-wrap"><div class="knob" id="knob-retune"></div><label for="mock-retune">Retune Speed</label><output id="out-retune">80 ms</output><input type="range" id="mock-retune" min="0" max="400" value="80"></div>
+      <div class="knob-wrap"><div class="knob" id="knob-amount"></div><label for="mock-amount">Amount</label><output id="out-amount">85 %</output><input type="range" id="mock-amount" min="0" max="100" value="85"></div>
+      <div class="knob-wrap"><div class="knob" id="knob-formant"></div><label for="mock-formant">Formant</label><output id="out-formant">0 st</output><input type="range" id="mock-formant" min="-6" max="6" value="0"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="fonctions"><div class="wrap">
+  <h2>Fonctions</h2>
+  <div class="grid">
+    <div class="card"><h3>Correction vers la gamme</h3><p>12 tonalités et 9 gammes : majeure, mineures naturelle et harmonique, pentatoniques, blues, dorien, mixolydien, chromatique.</p></div>
+    <div class="card"><h3>Retune Speed 0–400 ms</h3><p>0 ms = snap hard-tune immédiat. 80–150 ms = correction naturelle qui laisse vivre les transitions.</p></div>
+    <div class="card"><h3>Amount &amp; Humanize</h3><p>Force de correction de 0 à 100 %, et relâchement des notes tenues pour éviter l'effet « figé ».</p></div>
+    <div class="card"><h3>Formant ±6 demi-tons</h3><p>Préserve le timbre pendant la correction, ou décale-le pour des voix graves, aiguës ou robotiques.</p></div>
+    <div class="card"><h3>Modes Live et Studio</h3><p>Live : latence très faible pour enregistrer en t'entendant corrigé. Studio : qualité maximale, latence compensée par le DAW.</p></div>
+    <div class="card"><h3>Affichage en direct</h3><p>Note détectée, note cible, écart en cents et courbe de hauteur en temps réel pour régler à l'œil et à l'oreille.</p></div>
+    <div class="card"><h3>Types de voix</h3><p>Soprano, Alto/Ténor, Basse et Instrument : la plage de détection s'adapte à ta voix pour un suivi stable.</p></div>
+    <div class="card"><h3>Mix et gains</h3><p>Mélange sec/corrigé, gains d'entrée et de sortie, bypass — tout ce qu'il faut pour l'insérer sans casser ton niveau.</p></div>
+  </div>
+  <h3 style="margin-top:26px">Presets inclus</h3>
+  <p class="lead" style="font-size:1rem">Naturel · Pop · Hard Tune Rap · Live · Robot · Doux — points de départ prêts à ajuster à ta voix et à ton morceau.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Comment ça marche dans FL Studio</h2>
+  <div class="steps">
+    <div class="card"><div class="step-num">1</div><h3>Installe et scanne</h3><p>Lance l'installateur Windows, puis dans FL Studio : Options → Manage plugins → « Find more plugins ». MeloWave Tune apparaît dans les effets VST3.</p></div>
+    <div class="card"><div class="step-num">2</div><h3>Insère sur ta piste voix</h3><p>Mets le plugin en premier effet sur le canal de ta voix (avant la reverb et le delay). Choisis la tonalité et la gamme de ton morceau.</p></div>
+    <div class="card"><div class="step-num">3</div><h3>Règle le caractère</h3><p>Retune rapide + Amount à fond pour le hard-tune rap ; Retune à 100 ms et Amount à 70 % pour un rendu naturel. Enregistre en mode Live, mixe en mode Studio.</p></div>
+  </div>
+</div></section>
+
+<section id="compatibilite"><div class="wrap">
+  <h2>Compatibilité</h2>
+  <table>
+    <tr><th>Élément</th><th>Détail</th></tr>
+    <tr><td>Systèmes</td><td>Windows 10/11 (64 bits), macOS, Linux</td></tr>
+    <tr><td>Formats</td><td>VST3 (Windows/macOS/Linux), AU (macOS)</td></tr>
+    <tr><td>DAW testés / visés</td><td>FL Studio en priorité ; compatible avec les DAW VST3/AU courants (Ableton Live, Cubase, Studio One, Reaper, Logic Pro…)</td></tr>
+    <tr><td>Activation</td><td>Clé de licence (Gumroad) vérifiée dans le plugin ; 3 activations incluses</td></tr>
+    <tr><td>Essai</td><td>14 jours, toutes les fonctions, sans carte bancaire</td></tr>
+  </table>
+  <p class="micro">La liste exacte des versions testées sera précisée à la sortie de la v1.0.0. En cas de doute, l'essai gratuit permet de vérifier sur ta propre configuration.</p>
+</div></section>
+
+<section id="prix"><div class="wrap">
+  <h2 style="text-align:center">Prix</h2>
+  <div class="price-card">
+    <span class="badge">Prix de lancement</span>
+    <div class="price-big">29 € <s style="font-size:1.3rem;color:var(--muted)">39 €</s></div>
+    <p class="micro">Paiement unique — pas d'abonnement. TVA incluse selon ton pays, gérée par Gumroad.</p>
+    <ul>
+      <li>Licence perpétuelle MeloWave Tune v1</li>
+      <li>Toutes les mises à jour v1.x incluses</li>
+      <li>3 activations (ex. PC studio + portable)</li>
+      <li>Windows + macOS + Linux dans le même achat</li>
+      <li>Remboursement 14 jours (voir conditions)</li>
+      <li>Support par e-mail : <a href="mailto:melowawestudio75@gmail.com">melowawestudio75@gmail.com</a></li>
+    </ul>
+    <div class="cta-row" style="justify-content:center">
+      <a class="btn btn-primary" href="#" data-checkout>Acheter sur Gumroad — 29 €</a>
+      <a class="btn btn-ghost" href="#" data-trial>Essai gratuit 14 jours</a>
+    </div>
+    <p class="micro">Tu reçois par e-mail le lien de téléchargement et ta clé de licence. Le prix passera à 39 € après la période de lancement.</p>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Comment installer MeloWave Tune dans FL Studio ?</summary><p>Télécharge le zip depuis ton e-mail d'achat (ou l'essai), lance l'installateur Windows, puis dans FL Studio va dans Options → Manage plugins et clique « Find more plugins ». Le plugin apparaît dans la catégorie Effects → VST3. Sur macOS/Linux, suis le fichier Lisez-moi inclus dans le zip.</p></details>
+  <details><summary>Quelle latence ? Mode Live ou Studio ?</summary><p>Le mode Live est conçu pour enregistrer en t'entendant corrigé avec une latence très faible. Le mode Studio privilégie la qualité d'analyse ; sa latence est compensée automatiquement par ton DAW pendant le mixage. La latence exacte dépend aussi de la taille de buffer de ta carte son.</p></details>
+  <details><summary>Comment fonctionne la licence ?</summary><p>Après l'achat sur Gumroad, tu reçois une clé de licence par e-mail. Colle-la dans le plugin pour l'activer. La licence couvre 3 activations (trois ordinateurs). Garde ton e-mail d'achat : il sert de preuve et permet de retrouver ta clé.</p></details>
+  <details><summary>L'essai gratuit est-il complet ?</summary><p>Oui : 14 jours avec toutes les fonctions, sans carte bancaire et sans filigrane audio. À la fin de l'essai, le plugin demande une clé de licence pour continuer.</p></details>
+  <details><summary>Puis-je être remboursé ?</summary><p>Oui, sous 14 jours après l'achat, selon les conditions de la <a href="remboursement.html">politique de remboursement</a>. Le remboursement est traité via Gumroad et la clé de licence est désactivée.</p></details>
+  <details><summary>Sur quels DAW et systèmes ça marche ?</summary><p>Windows, macOS et Linux, au format VST3 (et AU sur macOS). FL Studio est la cible prioritaire ; les autres DAW compatibles VST3/AU sont visés. Teste gratuitement sur ta configuration pendant l'essai.</p></details>
+  <details><summary>Comment obtenir de l'aide ?</summary><p>Écris à <a href="mailto:melowawestudio75@gmail.com">melowawestudio75@gmail.com</a> en indiquant ton système, ton DAW et la version du plugin. Pour un souci d'achat ou de remboursement, garde ton numéro de commande Gumroad.</p></details>
+</div></section>
+
+<footer><div class="wrap"><div class="footer-cols">
+  <div><strong>MeloWave Studio</strong><br>Plugins et sons pour producteurs indépendants.<br>
+  Contact : <a href="mailto:melowawestudio75@gmail.com">melowawestudio75@gmail.com</a><br>
+  TikTok : <a href="https://www.tiktok.com/@melowavestudio8">@melowavestudio8</a> · Studio : <a href="https://melowawestudio.netlify.app">melowawestudio.netlify.app</a></div>
+  <div><a href="cgv.html">Conditions générales de vente</a><br><a href="remboursement.html">Remboursement</a><br><a href="confidentialite.html">Confidentialité</a><br><a href="licence.html">Licence (EULA)</a><br><a href="en.html">English</a></div>
+</div>
+<p class="micro" style="margin-top:18px">MeloWave Tune est un produit MeloWave Studio. « Auto-Tune » est une marque d'Antares Audio Technologies ; MeloWave Tune n'est ni affilié ni approuvé par Antares.</p>
+</div></footer>
+
+<div class="modal-back" id="soon-modal"><div class="modal">
+  <h3>Bientôt disponible</h3><p id="soon-text"></p>
+  <button class="btn btn-primary btn-small" id="soon-close" type="button">Compris</button>
+</div></div>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
